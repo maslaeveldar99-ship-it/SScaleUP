@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>SCALEUP</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#060c1e;--bg2:#0a1330;--card:#0e1b40;--card2:#132552;--line:#1d3166;--tx:#e9efff;--mut:#8fa3d1;--b1:#2563eb;--b2:#3b82f6;--b3:#60a5fa;--cy:#22d3ee;--gr:#34d399;--rd:#fb7185;--am:#fbbf24;--pu:#a78bfa;--r:18px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 -apple-system,"SF Pro Text","Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
+body{background:radial-gradient(900px 500px at 85% -10%,#12307a55,transparent 60%),radial-gradient(700px 400px at -10% 10%,#0c2a6b44,transparent 60%),var(--bg);min-height:100vh}
+#app{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 8px) 14px 110px}
+.top{display:flex;align-items:center;gap:10px;padding:8px 2px 14px}
+.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#1d4ed8,#38bdf8);display:grid;place-items:center;font-weight:800;box-shadow:0 6px 20px #2563eb66;animation:pop .6s cubic-bezier(.2,1.4,.4,1)}
+.top h1{font-size:17px;margin:0;letter-spacing:.3px}.top small{color:var(--mut);display:block;font-size:12px}
+.chip{margin-left:auto;font-size:11px;padding:5px 10px;border-radius:99px;background:#1d4ed833;border:1px solid #3b82f655;color:var(--b3)}
+main>*{animation:up .5s both}main>*:nth-child(2){animation-delay:.06s}main>*:nth-child(3){animation-delay:.12s}main>*:nth-child(4){animation-delay:.18s}main>*:nth-child(5){animation-delay:.24s}main>*:nth-child(6){animation-delay:.3s}main>*:nth-child(n+7){animation-delay:.36s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}@keyframes pop{from{transform:scale(.5);opacity:0}}@keyframes sh{to{background-position:-200% 0}}
+.card{background:linear-gradient(160deg,var(--card),#0b1636);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px;box-shadow:0 10px 30px #0006}
+.card h3{margin:0 0 10px;font-size:13px;color:var(--mut);font-weight:600;letter-spacing:.4px;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.hero{background:linear-gradient(135deg,#1d4ed8,#0ea5e9 130%);border:0;box-shadow:0 14px 40px #2563eb55;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:#ffffff1a}
+.hero h2{margin:0 0 4px;font-size:20px}.hero p{margin:0;opacity:.85;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.grid .card{margin:0}
+.kpi b{display:block;font-size:26px;letter-spacing:-.5px;margin-top:2px}.kpi span{font-size:12px;color:var(--mut)}.kpi i{font-style:normal;font-size:11px}
+.up{color:var(--gr)}.dn{color:var(--rd)}.mut{color:var(--mut)}
+.row{display:flex;align-items:center;gap:10px}.sp{flex:1}.sm{font-size:12px}.xs{font-size:11px}
+.item{display:flex;align-items:center;gap:12px;padding:12px;background:#0b1738;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;transition:.2s;cursor:pointer}
+.item:active{transform:scale(.98);background:var(--card2)}
+.av{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#1e40af,#3b82f6);display:grid;place-items:center;font-weight:700;flex:none}
+.badge{font-size:11px;padding:3px 9px;border-radius:99px;font-weight:600;white-space:nowrap;border:1px solid}
+.b-high{color:var(--gr);background:#34d39918;border-color:#34d39944}.b-mid{color:var(--b3);background:#3b82f618;border-color:#3b82f644}.b-low{color:var(--am);background:#fbbf2418;border-color:#fbbf2444}.b-none{color:var(--rd);background:#fb718518;border-color:#fb718544}
+.s-new,.s-cancel{color:#9fb0d8;background:#9fb0d818;border-color:#9fb0d844}.s-wait_pay,.s-wait_assign,.s-wait_client{color:var(--am);background:#fbbf2418;border-color:#fbbf2444}.s-assigned{color:var(--b3);background:#3b82f618;border-color:#3b82f644}.s-work{color:var(--cy);background:#22d3ee18;border-color:#22d3ee44}.s-review{color:var(--pu);background:#a78bfa18;border-color:#a78bfa44}.s-fix{color:var(--rd);background:#fb718518;border-color:#fb718544}.s-done{color:var(--gr);background:#34d39918;border-color:#34d39944}
+.btn{border:0;border-radius:14px;padding:12px 16px;font:600 14px inherit;color:#fff;background:linear-gradient(135deg,var(--b1),var(--b2));box-shadow:0 8px 20px #2563eb55;cursor:pointer;transition:.15s;width:100%}
+.btn:active{transform:scale(.97)}.btn.g{background:#16264f;box-shadow:none;border:1px solid var(--line);color:var(--b3)}.btn.ok{background:linear-gradient(135deg,#059669,#34d399)}.btn.no{background:linear-gradient(135deg,#be123c,#fb7185)}.btn.s{width:auto;padding:8px 12px;font-size:13px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.btns .btn{flex:1;min-width:130px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.ch{flex:none;padding:7px 13px;border-radius:99px;background:#0e1b40;border:1px solid var(--line);color:var(--mut);font-size:13px;cursor:pointer;transition:.2s}.ch.on{background:var(--b1);color:#fff;border-color:var(--b2);box-shadow:0 4px 14px #2563eb66}
+.alert{display:inline-flex;gap:6px;align-items:center;background:#ffffff22;border-radius:99px;padding:5px 11px;font-size:12px;margin:8px 6px 0 0;cursor:pointer}
+input,select,textarea{width:100%;background:#091330;color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;outline:0;transition:.2s}
+input:focus,select:focus,textarea:focus{border-color:var(--b2);box-shadow:0 0 0 3px #3b82f622}textarea{min-height:84px;resize:vertical}
+label{display:block;font-size:12px;color:var(--mut);margin:12px 0 5px}
+.chart{width:100%;height:auto;display:block}.chart .grid{stroke:#1d3166;stroke-width:1;stroke-dasharray:3 4}.chart text{fill:#7d92c4;font-size:9px}
+.ln{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.2s .2s forwards ease}@keyframes dr{to{stroke-dashoffset:0}}
+.bar{transform-box:fill-box;transform-origin:bottom;animation:gw .8s cubic-bezier(.2,.9,.3,1) both}@keyframes gw{from{transform:scaleY(0)}}
+.dn-c{animation:sw 1.1s ease both}@keyframes sw{from{stroke-dasharray:0 100}}
+.hb{margin:9px 0}.hb .t{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}.hb .bar2{height:8px;border-radius:9px;background:#0a1534;overflow:hidden}.hb .bar2 i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--b1),var(--cy));animation:wd 1s both;transform-origin:left}@keyframes wd{from{transform:scaleX(0)}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:12px;color:var(--mut)}.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
+.sk{height:90px;border-radius:var(--r);margin-bottom:12px;background:linear-gradient(90deg,#0e1b40 25%,#152a5c 50%,#0e1b40 75%);background-size:200% 100%;animation:sh 1.3s infinite}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:center;padding:0 12px calc(env(safe-area-inset-bottom,0px) + 10px)}
+nav .in{display:flex;width:100%;max-width:520px;background:#0b1636ee;backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:22px;padding:6px;box-shadow:0 12px 40px #000a;position:relative}
+nav button{flex:1;background:0;border:0;color:var(--mut);padding:8px 2px;font:600 11px inherit;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:16px;transition:.25s;position:relative;cursor:pointer}
+nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:#fff;background:linear-gradient(135deg,#1d4ed8,#3b82f6);box-shadow:0 6px 18px #2563eb77}
+nav .dot{position:absolute;top:4px;right:18%;background:var(--rd);color:#fff;border-radius:99px;font-size:10px;min-width:16px;height:16px;display:grid;place-items:center;padding:0 4px}
+#sheet{position:fixed;inset:0;z-index:30;display:none;align-items:flex-end;justify-content:center;background:#02061499;backdrop-filter:blur(4px);animation:fd .25s}
+#sheet.on{display:flex}@keyframes fd{from{opacity:0}}
+#sheet .box{width:100%;max-width:560px;max-height:88vh;overflow:auto;background:linear-gradient(180deg,#10214d,#0a1634);border:1px solid var(--line);border-bottom:0;border-radius:26px 26px 0 0;padding:18px 16px calc(env(safe-area-inset-bottom,0px) + 18px);animation:sl .35s cubic-bezier(.2,.9,.3,1)}
+@keyframes sl{from{transform:translateY(100%)}}
+#sheet h2{margin:0 0 4px;font-size:18px}
+#toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);transform:translate(-50%,-90px);z-index:50;background:#0f2a66;border:1px solid var(--b2);padding:11px 18px;border-radius:14px;transition:.4s cubic-bezier(.2,1.2,.4,1);box-shadow:0 10px 30px #000a;font-size:14px;max-width:90%}
+#toast.on{transform:translate(-50%,0)}#toast.bad{background:#4a1022;border-color:var(--rd)}
+.center{text-align:center;padding:40px 10px}.center .big{font-size:56px;animation:pop .6s}
+.step{height:5px;border-radius:9px;background:#0a1534;overflow:hidden;margin:6px 0 14px}.step i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--b1),var(--cy));transition:.4s}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:7px 4px;text-align:right;border-bottom:1px solid #16275a}th{color:var(--mut);font-weight:600}td:first-child,th:first-child{text-align:left}
+img.proof{width:100%;border-radius:12px;margin:8px 0;border:1px solid var(--line)}
+</style></head>
+<body>
+<div id="app"><div class="top"><div class="logo">S</div><div><h1>SCALEUP</h1><small id="sub">Панель управления</small></div><div class="chip" id="chip">…</div></div><main id="main"><div class="sk"></div><div class="sk"></div><div class="sk"></div></main></div>
+<nav><div class="in" id="nav"></div></nav><div id="sheet"></div><div id="toast"></div>
+<script>
+const tg=window.Telegram&&Telegram.WebApp;
+if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#060c1e');tg.setBackgroundColor('#060c1e');tg.disableVerticalSwipes&&tg.disableVerticalSwipes()}catch(e){}}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(n,d=2)=>Number(n||0).toLocaleString('ru-RU',{maximumFractionDigits:d});
+const ab=n=>{n=Number(n||0);return n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(1)+'k':String(Math.round(n*10)/10)};
+const S={me:null,tab:null,back:null,cur:{}};
+const hap=t=>{try{tg.HapticFeedback.impactOccurred(t||'light')}catch(e){}};
+async function api(m,d){const r=await fetch('/api/'+m,{method:'POST',headers:{'Content-Type':'application/json','X-Init-Data':(tg&&tg.initData)||''},body:JSON.stringify(d||{})});
+ if(r.status===401)throw new Error('Откройте приложение через Telegram');const j=await r.json();if(j.error)throw new Error(j.error);return j}
+function toast(t,bad){const e=$('#toast');e.textContent=t;e.className=(bad?'bad ':'')+'on';clearTimeout(toast.t);toast.t=setTimeout(()=>e.className='',2600);hap(bad?'heavy':'light')}
+const ago=ts=>{if(!ts)return 'нет данных';const d=(Date.now()-Date.parse(ts.replace(' ','T')+'Z'))/864e5;return d<.04?'только что':d<1?'сегодня':d<2?'вчера':Math.floor(d)+' дн. назад'};
+const LV={high:['Высокая','b-high'],mid:['Средняя','b-mid'],low:['Низкая','b-low'],none:['Нет активности','b-none']};
+const lvb=l=>`<span class="badge ${LV[l][1]}">${LV[l][0]}</span>`;
+const stb=s=>`<span class="badge s-${s}">${esc((S.me.statuses||{})[s]||s)}</span>`;
+const ico={ov:'<path d="M3 13h4v8H3zM10 3h4v18h-4zM17 9h4v12h-4z"/>',ppl:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c2 .7 3.2 2.3 3.5 5.2"/>',ord:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/>',mon:'<circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.6-.9-1.5-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.4-2.6-1.3M12 6v2M12 16v2"/>',more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',tasks:'<path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',earn:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/>',prof:'<circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 4-6 8-6s7.2 1.8 8 6"/>'};
+const ATABS=[['ov','Обзор'],['ppl','Люди'],['ord','Заказы'],['mon','Деньги'],['more','Ещё']],STABS=[['home','Главная'],['tasks','Задачи'],['earn','Заработок'],['prof','Профиль']];
+
+/* ---------- графики ---------- */
+function lineChart(labels,series,h=150){const W=320,P=26,max=Math.max(1,...series.flatMap(s=>s.v)),x=i=>P+i*(W-P-8)/Math.max(1,labels.length-1),y=v=>h-18-(v/max)*(h-34);let g='';
+ for(let i=0;i<=3;i++){const yy=h-18-i*(h-34)/3;g+=`<line class="grid" x1="${P}" x2="${W-8}" y1="${yy}" y2="${yy}"/><text x="0" y="${yy+3}">${ab(max*i/3)}</text>`}
+ series.forEach((s,k)=>{const pts=s.v.map((v,i)=>`${x(i)},${y(v)}`);g+=`<polygon points="${P},${h-18} ${pts.join(' ')} ${W-8},${h-18}" fill="${s.c}" opacity=".10"/><polyline class="ln" pathLength="1" style="animation-delay:${k*.25}s" points="${pts.join(' ')}" fill="none" stroke="${s.c}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`});
+ labels.forEach((l,i)=>{if(i%3===0||i===labels.length-1)g+=`<text x="${x(i)-8}" y="${h-4}">${l.slice(5)}</text>`});return `<svg class="chart" viewBox="0 0 ${W} ${h}">${g}</svg>`}
+function barChart(labels,vals,c='#3b82f6',h=130){const W=320,P=6,n=vals.length,max=Math.max(1,...vals),bw=(W-P*2)/n;let g='';
+ vals.forEach((v,i)=>{const bh=Math.max(2,(v/max)*(h-34));g+=`<rect class="bar" style="animation-delay:${i*.04}s" x="${P+i*bw+3}" y="${h-18-bh}" width="${bw-6}" height="${bh}" rx="4" fill="${c}" opacity="${v?1:.25}"/>`;if(v)g+=`<text x="${P+i*bw+bw/2}" y="${h-22-bh}" text-anchor="middle">${ab(v)}</text>`;if(i%3===0||i===n-1)g+=`<text x="${P+i*bw+bw/2}" y="${h-4}" text-anchor="middle">${labels[i].slice(5)}</text>`});
+ return `<svg class="chart" viewBox="0 0 ${W} ${h}">${g}</svg>`}
+const PAL=['#3b82f6','#22d3ee','#34d399','#a78bfa','#fbbf24','#fb7185','#60a5fa','#94a3b8'];
+function donut(items){const tot=items.reduce((a,b)=>a+b.v,0)||1;let off=0,g='';items.forEach((it,i)=>{const p=it.v/tot*100;g+=`<circle class="dn-c" cx="21" cy="21" r="15.9" fill="none" stroke="${PAL[i%8]}" stroke-width="5" pathLength="100" stroke-dasharray="${p} ${100-p}" stroke-dashoffset="${-off}" transform="rotate(-90 21 21)"/>`;off+=p});
+ return `<div class="row"><svg viewBox="0 0 42 42" style="width:130px;flex:none">${g}<text x="21" y="22.5" text-anchor="middle" style="fill:#fff;font-size:8px;font-weight:700">${tot}</text></svg><div class="legend" style="flex-direction:column;flex-wrap:nowrap">${items.map((it,i)=>`<span><i style="background:${PAL[i%8]}"></i>${esc(it.l)} · <b style="color:#fff">${it.v}</b></span>`).join('')}</div></div>`}
+function hbars(items){const max=Math.max(1,...items.map(i=>i.v));return items.map((it,i)=>`<div class="hb"><div class="t"><span>${esc(it.l)}</span><b>${it.t??fmt(it.v,0)}</b></div><div class="bar2"><i style="width:${Math.max(3,it.v/max*100)}%;animation-delay:${i*.07}s"></i></div></div>`).join('')||'<div class="mut sm">Пока нет данных</div>'}
+function counts(){document.querySelectorAll('[data-c]').forEach(e=>{const to=+e.dataset.c,dec=+(e.dataset.d||0),t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/800),v=to*(1-Math.pow(1-k,3));e.textContent=fmt(v,dec);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+const kpi=(l,v,sub,dec)=>`<div class="card kpi"><span>${l}</span><b data-c="${v}" data-d="${dec||0}">0</b>${sub?`<i>${sub}</i>`:''}</div>`;
+function main(h){const m=$('#main');m.innerHTML=h;counts();window.scrollTo({top:0,behavior:'smooth'})}
+function loading(){$('#main').innerHTML='<div class="sk"></div><div class="sk"></div><div class="sk"></div>'}
+const SF={ov:'Обзор',ppl:'Сотрудники',ord:'Заказы',mon:'Деньги',more:'Разделы',home:'Главная',tasks:'Задачи',earn:'Заработок',prof:'Профиль'};
+
+/* ---------- модальные формы ---------- */
+function sheet(title,sub,fields,label,onOk){const el=$('#sheet');
+ el.innerHTML=`<div class="box"><h2>${title}</h2><div class="mut sm">${sub||''}</div>${fields.map(f=>`<label>${f.l}</label>${f.t==='select'?`<select id="f_${f.k}">${f.o.map(o=>`<option value="${esc(o[0])}">${esc(o[1])}</option>`).join('')}</select>`:f.t==='area'?`<textarea id="f_${f.k}" placeholder="${esc(f.p||'')}"></textarea>`:`<input id="f_${f.k}" type="${f.t||'text'}" inputmode="${f.t==='number'?'decimal':'text'}" placeholder="${esc(f.p||'')}" value="${esc(f.v||'')}">`}`).join('')}
+ <div class="btns"><button class="btn g" id="sx">Отмена</button><button class="btn" id="sok">${label}</button></div></div>`;el.classList.add('on');
+ el.onclick=e=>{if(e.target===el)closeSheet()};$('#sx').onclick=closeSheet;
+ $('#sok').onclick=async()=>{const d={};fields.forEach(f=>d[f.k]=$('#f_'+f.k).value);const b=$('#sok');b.disabled=true;try{await onOk(d);closeSheet()}catch(e){toast(e.message,1)}b.disabled=false}}
+function closeSheet(){$('#sheet').classList.remove('on')}
+const CUR=[['USD','USD'],['USDT','USDT'],['EUR','EUR'],['RUB','RUB']];
+const money=o=>Object.entries(o||{}).map(([c,v])=>`${fmt(v.balance??v)} ${c}`).join(' · ')||'0';
+
+/* ---------- старт и регистрация ---------- */
+async function boot(){try{S.me=await api('me')}catch(e){return main(`<div class="center"><div class="big">🔒</div><h2>Нет доступа</h2><p class="mut">${esc(e.message)}</p></div>`)}
+ const r=S.me.role;$('#chip').textContent=r==='admin'?'Админ':S.me.roles[S.me.user?.role]||'Гость';
+ if(r==='new')return reg();if(r==='pending')return pend();if(r==='blocked')return main('<div class="center"><div class="big">⛔</div><h2>Доступ закрыт</h2><p class="mut">Обратитесь к администратору.</p></div>');
+ shell()}
+function reg(){$('#nav').innerHTML='';$('#sub').textContent='Регистрация сотрудника';const d=S.me.depts;
+ main(`<div class="card hero"><h2>Добро пожаловать 👋</h2><p>Чтобы начать работать, заполните короткую анкету. Админ рассмотрит её и откроет доступ.</p></div>
+ <div class="card"><div class="step"><i id="pg"></i></div>
+ <label>Имя и фамилия</label><input id="r_name" value="${esc(S.me.tg.name)}" oninput="rp()">
+ <label>Направление</label><select id="r_dept">${Object.entries(d).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
+ <label>Навыки</label><textarea id="r_skills" placeholder="Что умеете: звонки, монтаж, тексты, боты…" oninput="rp()"></textarea>
+ <label>Опыт</label><input id="r_exp" placeholder="Сколько и где работали" oninput="rp()">
+ <label>Портфолио (ссылка)</label><input id="r_port" placeholder="https://…" oninput="rp()">
+ <label>Доступность</label><select id="r_av"><option>Полный день</option><option>Полдня</option><option>Несколько часов в день</option><option>Только выходные</option></select>
+ <div class="btns"><button class="btn" id="rb">Отправить заявку</button></div></div>`);rp();
+ $('#rb').onclick=async()=>{try{await api('register',{name:$('#r_name').value,dept:$('#r_dept').value,skills:$('#r_skills').value,experience:$('#r_exp').value,portfolio:$('#r_port').value,availability:$('#r_av').value});hap('medium');S.me.role='pending';pend()}catch(e){toast(e.message,1)}}}
+function rp(){const n=['r_name','r_skills','r_exp','r_port'].filter(i=>$('#'+i).value.trim().length>1).length;$('#pg').style.width=(n/4*100)+'%'}
+function pend(){$('#nav').innerHTML='';main(`<div class="center"><div class="big">⏳</div><h2>Заявка на рассмотрении</h2><p class="mut">Админ скоро её проверит. Мы пришлём уведомление в Telegram.</p><div class="btns"><button class="btn g" onclick="boot()">Проверить статус</button></div></div>`)}
+
+/* ---------- каркас ---------- */
+function shell(){const adm=S.me.role==='admin',tabs=adm?ATABS:STABS;$('#sub').textContent=adm?'Панель владельца':'Рабочий кабинет';
+ $('#nav').innerHTML=tabs.map(([k,l])=>`<button data-t="${k}"><svg viewBox="0 0 24 24">${ico[k]}</svg>${l}${k==='more'&&S.me.pending?`<span class="dot">${S.me.pending}</span>`:''}</button>`).join('');
+ $('#nav').onclick=e=>{const b=e.target.closest('button');if(b){hap();go(b.dataset.t)}};go(tabs[0][0])}
+function go(t){S.tab=t;S.back=null;try{tg.BackButton.hide()}catch(e){}document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));loading();T[t]().catch(e=>main(`<div class="center"><div class="big">⚠️</div><p class="mut">${esc(e.message)}</p><button class="btn g" onclick="go('${t}')">Повторить</button></div>`))}
+function detail(fn){S.back=()=>{S.back=null;try{tg.BackButton.hide()}catch(e){}go(S.tab)};try{tg.BackButton.show();tg.BackButton.offClick(bk);tg.BackButton.onClick(bk)}catch(e){}loading();fn().catch(e=>{toast(e.message,1);bk()})}
+function bk(){S.back&&S.back()}
+const backBtn=`<button class="btn g s" onclick="bk()" style="margin-bottom:10px">← Назад</button>`;
+
+const T={};
+/* ---------- АДМИН: обзор ---------- */
+T.ov=async()=>{const d=await api('a_overview');const cu=Object.keys(d.money30);const cc=S.cur.ov&&cu.includes(S.cur.ov)?S.cur.ov:(cu.sort((a,b)=>(d.money30[b].in+d.money30[b].out)-(d.money30[a].in+d.money30[a].out))[0]||'USD');S.cur.ov=cc;
+ const m=d.money30[cc]||{in:0,out:0},fs=d.fin_series[cc]||{in:d.days.map(()=>0),out:d.days.map(()=>0)};
+ const inwork=d.orders.filter(o=>['assigned','work','review','fix','wait_client'].includes(o.status)).reduce((a,b)=>a+b.n,0);
+ const al=[];d.pending&&al.push(`<span class="alert" onclick="go('more');setTimeout(()=>vApps(),50)">🆕 Заявок: ${d.pending}</span>`);d.overdue&&al.push(`<span class="alert" onclick="go('ord')">⏰ Просрочено: ${d.overdue}</span>`);d.reports_pending&&al.push(`<span class="alert" onclick="go('more');setTimeout(()=>vReports(),50)">🧾 Отчётов: ${d.reports_pending}</span>`);d.inactive.length&&al.push(`<span class="alert" onclick="go('ppl')">😴 Неактивны 3+ дня: ${d.inactive.length}</span>`);
+ main(`<div class="card hero"><h2>Здравствуйте, ${esc(S.me.tg.name)}</h2><p>Вся компания под контролем. Сегодня ${new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}</p>${al.join('')||'<div class="alert">✅ Срочных проблем нет</div>'}</div>
+ <div class="grid">${kpi('Активных сотрудников',d.staff_active)}${kpi('Заказов в работе',inwork)}${kpi('Доход за 30 дн.',m.in,cc,0)}${kpi('Прибыль за 30 дн.',m.in-m.out,`<span class="${m.in-m.out>=0?'up':'dn'}">${cc}, расход ${fmt(m.out,0)}</span>`,0)}</div>
+ <div class="card"><h3>Доход и расход · 14 дней</h3>${cu.length>1?`<div class="chips">${cu.map(c=>`<div class="ch ${c===cc?'on':''}" onclick="S.cur.ov='${c}';go('ov')">${c}</div>`).join('')}</div>`:''}${lineChart(d.days,[{v:fs.in,c:'#34d399'},{v:fs.out,c:'#fb7185'}])}<div class="legend"><span><i style="background:#34d399"></i>Доход</span><span><i style="background:#fb7185"></i>Расход</span></div></div>
+ <div class="card"><h3>Активность команды · 14 дней</h3>${barChart(d.days,d.team)}</div>
+ <div class="card"><h3>Кто как работает · 7 дней</h3>${d.top.map(t=>`<div class="item" onclick="openStaff(${t.id})"><div class="av">${esc(t.name[0]||'?')}</div><div class="sp"><b>${esc(t.name)}</b><div class="xs mut">${t.n7} действий</div></div>${lvb(t.level)}</div>`).join('')||'<div class="mut sm">Пока нет сотрудников</div>'}<div class="btns"><button class="btn g" onclick="go('ppl')">Все сотрудники</button></div></div>
+ <div class="card"><h3>Заказы по статусам</h3>${d.orders.length?donut(d.orders.map(o=>({l:S.me.statuses[o.status],v:o.n}))):'<div class="mut sm">Заказов пока нет</div>'}</div>
+ <div class="card"><h3>Воронка продаж</h3>${hbars(d.funnel.map(f=>({l:STG[f.stage]||f.stage,v:f.n})))}</div>`)};
+const STG={found:'Найден',checked:'Проверен',contacted:'Контакт',needs:'Потребность',presented:'Презентация',offer:'КП',negotiation:'Переговоры',agreed:'Согласовано',won:'Закрыто',lost:'Отказ',no_contact:'Нельзя связываться'};
+
+/* ---------- АДМИН: люди ---------- */
+T.ppl=async()=>{const d=await api('a_staff');S.staff=d.staff;renderPpl('')};
+function renderPpl(q){const l=S.staff.filter(s=>(s.name||'').toLowerCase().includes(q.toLowerCase()));
+ main(`<input placeholder="🔍 Поиск сотрудника" value="${esc(q)}" oninput="renderPpl(this.value);this.focus()" style="margin-bottom:12px">
+ <div class="grid">${kpi('Всего',S.staff.length)}${kpi('Активных 7 дн.',S.staff.filter(s=>s.n7>0).length)}</div>
+ ${l.map(s=>`<div class="item" onclick="openStaff(${s.id})"><div class="av">${esc((s.name||'?')[0])}</div><div class="sp"><b>${esc(s.name)}</b> ${s.status==='blocked'?'<span class="badge b-none">заблокирован</span>':''}<div class="xs mut">${esc(S.me.roles[s.role]||s.role)} · ${ago(s.last)}</div><div class="xs mut">Заказы ${s.active}/${s.done} · контакты ${s.contacts7} · видео ${s.videos} · отчёты ${s.reports7}</div></div>${lvb(s.level)}</div>`).join('')||'<div class="center mut">Никого не найдено</div>'}`);
+ const i=document.querySelector('input');if(i&&q){i.focus();i.setSelectionRange(q.length,q.length)}}
+function openStaff(id){go2('ppl');detail(async()=>{const d=await api('a_staff_card',{id});const m=d.m,u=d.u;
+ main(`${backBtn}<div class="card hero"><div class="row"><div class="av" style="background:#ffffff33">${esc((u.name||'?')[0])}</div><div><h2>${esc(u.name)}</h2><p>@${esc(u.username||'-')} · ${esc(S.me.roles[u.role]||u.role)} · ${esc(S.me.depts[u.dept]||'')}</p></div></div><div style="margin-top:10px">${lvb(m.level)} <span class="badge" style="color:#fff;border-color:#fff5">Последняя активность: ${ago(m.last)}</span></div></div>
+ <div class="grid">${kpi('Действий за 7 дн.',m.n7)}${kpi('Заказов в работе',m.active,m.overdue?`<span class="dn">просрочено ${m.overdue}</span>`:'')}${kpi('Заказов готово',m.done)}${kpi('Лидов / закрыто',m.leads,`закрыто ${m.won}`)}${kpi('Звонки (отчёты 7 дн.)',m.calls7)}${kpi('Рассылки (отчёты 7 дн.)',m.msgs7)}${kpi('Видео',m.videos,`просмотры ${ab(m.views)}`)}${kpi('Контактов в CRM 7 дн.',m.contacts7)}</div>
+ <div class="card"><h3>Активность · 14 дней</h3>${barChart(d.days,d.activity,'#22d3ee')}</div>
+ <div class="card"><h3>Заработок</h3>${Object.keys(m.earn).length?Object.entries(m.earn).map(([c,v])=>`<div class="row" style="margin-bottom:8px"><b style="font-size:20px">${fmt(v.balance)} ${c}</b><span class="mut xs sp">к выплате</span><span class="xs mut">начислено ${fmt(v.earned)} · выплачено ${fmt(v.paid)}</span></div>`).join(''):'<div class="mut sm">Начислений пока нет</div>'}
+ <div class="btns"><button class="btn ok" onclick="payForm(${id},'payment')">Записать выплату</button><button class="btn" onclick="payForm(${id},'bonus')">Начислить бонус</button></div></div>
+ <div class="card"><h3>Анкета</h3><div class="sm"><b>Навыки:</b> ${esc(u.skills||'-')}<br><b>Опыт:</b> ${esc(u.experience||'-')}<br><b>Портфолио:</b> ${esc(u.portfolio||'-')}<br><b>Доступность:</b> ${esc(u.availability||'-')}</div></div>
+ <div class="card"><h3>Заказы</h3>${d.orders.map(o=>`<div class="item" onclick="openOrder(${o.id})"><div class="sp"><b>#${o.id}</b> ${esc(o.service||'')}<div class="xs mut">${o.payout?`оплата ${fmt(o.payout)} ${o.payout_cur||'USD'}`:'оплата не задана'}</div></div>${stb(o.status)}</div>`).join('')||'<div class="mut sm">Заказов нет</div>'}</div>
+ <div class="card"><h3>Выплаты и бонусы</h3>${d.payments.map(p=>`<div class="row sm" style="margin-bottom:6px"><span class="${p.kind==='bonus'?'up':''}">${p.kind==='bonus'?'＋ бонус':'− выплата'}</span><b>${fmt(p.amount)} ${p.currency}</b><span class="mut xs sp" style="text-align:right">${esc(p.note||'')} ${p.ts.slice(0,10)}</span></div>`).join('')||'<div class="mut sm">Нет записей</div>'}</div>
+ <div class="btns"><button class="btn g" onclick="roleForm(${id},'${u.role}')">Сменить роль</button><button class="btn ${u.status==='blocked'?'ok':'no'}" onclick="blk(${id})">${u.status==='blocked'?'Разблокировать':'Заблокировать'}</button></div>`)})}
+function go2(t){S.tab=t}
+function payForm(id,kind){sheet(kind==='bonus'?'Начислить бонус':'Записать выплату','Сотрудник получит уведомление',[{k:'amount',l:'Сумма',t:'number'},{k:'cur',l:'Валюта',t:'select',o:CUR},{k:'note',l:'Комментарий'}],'Сохранить',async d=>{await api('a_pay_add',{user_id:id,kind,...d});toast('Сохранено');openStaff(id)})}
+function roleForm(id,cur){sheet('Роль сотрудника','',[{k:'role',l:'Роль',t:'select',o:Object.entries(S.me.roles)}],'Сохранить',async d=>{await api('a_set_role',{id,role:d.role});toast('Роль изменена');openStaff(id)});$('#f_role').value=cur}
+async function blk(id){await api('a_block',{id});toast('Готово');openStaff(id)}
+
+/* ---------- АДМИН: заказы ---------- */
+T.ord=async()=>{const f=S.cur.of||'';const d=await api('a_orders',{status:f});const cnt=Object.fromEntries(d.counts.map(c=>[c.status,c.n]));
+ main(`<div class="chips"><div class="ch ${!f?'on':''}" onclick="S.cur.of='';go('ord')">Все</div>${Object.entries(S.me.statuses).filter(([k])=>cnt[k]).map(([k,v])=>`<div class="ch ${f===k?'on':''}" onclick="S.cur.of='${k}';go('ord')">${v} · ${cnt[k]}</div>`).join('')}</div>
+ ${d.orders.map(o=>{const late=o.deadline&&o.deadline<new Date().toISOString().slice(0,10)&&!['done','cancel'].includes(o.status);return `<div class="item" onclick="openOrder(${o.id})"><div class="sp"><b>#${o.id}</b> ${esc(o.client||'')}<div class="xs mut">${esc(o.service||'')} · ${o.ex?esc(o.ex):'без исполнителя'}</div><div class="xs ${late?'dn':'mut'}">${o.deadline?'до '+o.deadline:'без срока'} ${o.price!=null?'· цена '+fmt(o.price):''} ${o.payout!=null?'· исп. '+fmt(o.payout)+' '+(o.payout_cur||'USD'):''}</div></div>${stb(o.status)}</div>`}).join('')||'<div class="center mut">Заказов нет</div>'}`)};
+function openOrder(id){detail(async()=>{const d=await api('a_order',{id});const o=d.o;
+ main(`${backBtn}<div class="card hero"><h2>Заказ #${o.id}</h2><p>${esc(o.client||'')} · ${esc(o.service||'')}</p><div style="margin-top:8px">${stb(o.status)}</div></div>
+ <div class="card"><h3>Детали</h3><div class="sm">${esc(o.descr||'—')}<br><br><b>Дедлайн:</b> ${o.deadline||'—'}<br><b>Цена клиента:</b> ${o.price!=null?fmt(o.price):'—'}<br><b>Исполнитель:</b> ${esc(o.ex||'не назначен')}<br><b>Оплата исполнителю:</b> ${o.payout!=null?fmt(o.payout)+' '+(o.payout_cur||'USD'):'не задана'}${o.result?`<br><b>Результат:</b> ${esc(o.result)}`:''}</div></div>
+ <div class="card"><h3>Управление</h3><label>Исполнитель</label><select id="o_ex"><option value="">— не менять —</option>${d.people.map(p=>`<option value="${p.id}" ${p.id==o.executor_id?'selected':''}>${esc(p.name)} (${esc(S.me.roles[p.role]||p.role)})</option>`).join('')}</select>
+ <label>Оплата исполнителю (начислится после «Завершён»)</label><div class="row"><input id="o_pay" type="number" inputmode="decimal" value="${o.payout??''}" placeholder="сумма"><select id="o_cur" style="width:110px">${CUR.map(c=>`<option ${c[0]===(o.payout_cur||'USD')?'selected':''}>${c[0]}</option>`).join('')}</select></div>
+ <div class="btns"><button class="btn" onclick="saveOrder(${o.id})">Сохранить</button></div>
+ ${d.next.length?`<label>Перевести в статус</label><div class="btns">${d.next.map(s=>`<button class="btn ${s==='cancel'?'no':s==='done'?'ok':'g'}" onclick="setSt(${o.id},'${s}')">${esc(S.me.statuses[s])}</button>`).join('')}</div>`:''}</div>
+ <div class="card"><h3>История</h3>${d.log.map(l=>`<div class="sm" style="margin-bottom:5px">${l.ts.slice(5,16)} · ${esc(S.me.statuses[l.old]||l.old)} → <b>${esc(S.me.statuses[l.new]||l.new)}</b></div>`).join('')||'<div class="mut sm">Нет записей</div>'}</div>`)})}
+async function saveOrder(id){try{const b={id,payout:$('#o_pay').value,cur:$('#o_cur').value};if($('#o_ex').value)b.executor_id=$('#o_ex').value;await api('a_order_set',b);toast('Сохранено');openOrder(id)}catch(e){toast(e.message,1)}}
+async function setSt(id,status){try{await api('a_order_status',{id,status});toast('Статус изменён');openOrder(id)}catch(e){toast(e.message,1)}}
+
+/* ---------- АДМИН: деньги ---------- */
+T.mon=async()=>{const d=await api('a_finance');const cu=Object.keys(d.totals);const cc=S.cur.mon&&cu.includes(S.cur.mon)?S.cur.mon:(cu[0]||'USD');S.cur.mon=cc;const t=d.totals[cc]||{in:0,out:0,in30:0,out30:0},fs=d.series[cc]||{in:d.days.map(()=>0),out:d.days.map(()=>0)};
+ main(`${cu.length>1?`<div class="chips">${cu.map(c=>`<div class="ch ${c===cc?'on':''}" onclick="S.cur.mon='${c}';go('mon')">${c}</div>`).join('')}</div>`:''}
+ <div class="card hero"><p>Прибыль всего · ${cc}</p><h2 style="font-size:32px"><span data-c="${t.in-t.out}" data-d="0">0</span></h2><p>Доход ${fmt(t.in,0)} · Расход ${fmt(t.out,0)}</p></div>
+ <div class="grid">${kpi('Доход 30 дн.',t.in30,cc)}${kpi('Расход 30 дн.',t.out30,cc)}</div>
+ <div class="card"><h3>Динамика · 14 дней</h3>${lineChart(d.days,[{v:fs.in,c:'#34d399'},{v:fs.out,c:'#fb7185'}])}<div class="legend"><span><i style="background:#34d399"></i>Доход</span><span><i style="background:#fb7185"></i>Расход</span></div></div>
+ <div class="btns" style="margin:0 0 12px"><button class="btn ok" onclick="finForm('in')">＋ Доход</button><button class="btn no" onclick="finForm('out')">− Расход</button></div>
+ <div class="card"><h3>Зарплаты: к выплате</h3>${d.owed.map(o=>`<div class="item" onclick="payForm(${o.id},'payment')"><div class="sp"><b>${esc(o.name)}</b><div class="xs mut">начислено ${fmt(o.earned)} · выплачено ${fmt(o.paid)}</div></div><b class="${o.balance>0?'up':'dn'}">${fmt(o.balance)} ${o.cur}</b></div>`).join('')||'<div class="mut sm">Задолженности нет</div>'}<div class="mut xs">Нажмите на строку, чтобы записать выплату. Бот деньги не переводит.</div></div>
+ <div class="card"><h3>Последние записи</h3>${d.last.map(r=>`<div class="row sm" style="margin-bottom:7px"><span class="${r.kind==='in'?'up':'dn'}">${r.kind==='in'?'＋':'−'} ${fmt(r.amount)} ${r.currency}</span><span class="mut xs sp" style="text-align:right">${esc(r.note||'')} ${r.order_id?'· заказ #'+r.order_id:''} · ${r.ts.slice(5,10)}</span></div>`).join('')||'<div class="mut sm">Записей нет</div>'}</div>`)};
+function finForm(kind){sheet(kind==='in'?'Новый доход':'Новый расход','',[{k:'amount',l:'Сумма',t:'number'},{k:'cur',l:'Валюта',t:'select',o:CUR},{k:'note',l:'Описание'},{k:'order_id',l:'Заказ № (необязательно)',t:'number'}],'Сохранить',async d=>{await api('a_fin_add',{kind,...d});toast('Записано');go('mon')})}
+
+/* ---------- АДМИН: ещё ---------- */
+T.more=async()=>{const m=await api('me');S.me.pending=m.pending;shell_dot();
+ main(`<div class="card hero"><h2>Разделы</h2><p>Продажи, трафик, отчёты и заявки сотрудников</p></div>
+ ${[['🆕','Заявки сотрудников','vApps',S.me.pending?`<span class="badge b-none">${S.me.pending}</span>`:''],['📇','Продажи','vSales',''],['🎬','Трафик и видео','vTraffic',''],['🧾','Отчёты менеджеров','vReports','']].map(x=>`<div class="item" onclick="${x[2]}()"><div class="av" style="font-size:20px">${x[0]}</div><div class="sp"><b>${x[1]}</b></div>${x[3]}</div>`).join('')}`)};
+function shell_dot(){const b=document.querySelector('#nav [data-t=more]');if(!b)return;const o=b.querySelector('.dot');if(o)o.remove();if(S.me.pending)b.insertAdjacentHTML('beforeend',`<span class="dot">${S.me.pending}</span>`)}
+function vApps(){go2('more');detail(async()=>{const d=await api('a_apps');main(`${backBtn}<h3 class="mut" style="margin:4px 0 10px">Заявки на вступление</h3>${d.apps.map(u=>`<div class="card"><div class="row"><div class="av">${esc((u.name||'?')[0])}</div><div><b>${esc(u.name)}</b><div class="xs mut">@${esc(u.username||'-')} · ${esc(S.me.depts[u.dept]||'')}</div></div></div><div class="sm" style="margin-top:10px"><b>Навыки:</b> ${esc(u.skills||'-')}<br><b>Опыт:</b> ${esc(u.experience||'-')}<br><b>Портфолио:</b> ${esc(u.portfolio||'-')}<br><b>Доступность:</b> ${esc(u.availability||'-')}</div><label>Роль</label><select id="ar_${u.id}">${Object.entries(S.me.roles).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><div class="btns"><button class="btn no" onclick="decide(${u.id},0)">Отклонить</button><button class="btn ok" onclick="decide(${u.id},1)">Принять</button></div></div>`).join('')||'<div class="center"><div class="big">🎉</div><p class="mut">Новых заявок нет</p></div>'}`)})}
+async function decide(id,ok){try{await api('a_decide',{id,approve:ok,role:ok?$('#ar_'+id).value:null});S.me.pending=Math.max(0,(S.me.pending||1)-1);toast(ok?'Сотрудник принят':'Заявка отклонена');vApps()}catch(e){toast(e.message,1)}}
+function vSales(){go2('more');detail(async()=>{const d=await api('a_sales');main(`${backBtn}<div class="card"><h3>Воронка</h3>${hbars(d.funnel.map(f=>({l:STG[f.stage]||f.stage,v:f.n})))}${d.unassigned?`<div class="alert" style="background:#fbbf2422">Без менеджера: ${d.unassigned}</div>`:''}</div>
+ <div class="card"><h3>Менеджеры · 7 дней</h3>${d.mgr.length?`<table><tr><th>Имя</th><th>Лиды</th><th>Закр.</th><th>Звонки</th><th>Рассылки</th></tr>${d.mgr.map(m=>`<tr onclick="openStaff(${m.id})"><td>${esc(m.name)}</td><td>${m.leads}</td><td>${m.won}</td><td>${m.calls7}</td><td>${m.msgs7}</td></tr>`).join('')}</table>`:'<div class="mut sm">Менеджеров пока нет</div>'}</div>
+ ${d.mgr.map(m=>`<div class="item" onclick="openStaff(${m.id})"><div class="sp"><b>${esc(m.name)}</b><div class="xs mut">контактов за 7 дн. ${m.contacts7} · отчётов ${m.reports7} (принято ${m.reports_ok7})</div></div>${lvb(m.level)}</div>`).join('')}`)})}
+function vTraffic(){go2('more');detail(async()=>{const d=await api('a_traffic');main(`${backBtn}${d.flagged?`<div class="card" style="border-color:#fb718566"><b class="dn">⚠️ Видео с расхождением цифр: ${d.flagged}</b><div class="xs mut">ИИ видит на скриншоте другое число просмотров</div></div>`:''}
+ <div class="card"><h3>Платформы · просмотры</h3>${hbars(d.platforms.map(p=>({l:p.p+' ('+p.n+' видео)',v:p.v,t:ab(p.v)})))}</div>
+ <div class="card"><h3>Траферы</h3>${d.staff.map(s=>`<div class="item" onclick="openStaff(${s.id})"><div class="sp"><b>${esc(s.name)}</b><div class="xs mut">видео ${s.videos} · просмотры ${ab(s.views)}</div><div class="xs up">заявок по ссылкам: ${s.auto}</div></div>${lvb(s.level)}</div>`).join('')||'<div class="mut sm">Траферов пока нет</div>'}</div>
+ <div class="card"><h3>Лучшие ролики</h3>${d.top.map(v=>`<div class="row sm" style="margin-bottom:7px"><b>${ab(v.views)}</b><span class="mut sp">${esc(v.platform)} · ${esc(v.name||'')}</span></div>`).join('')||'<div class="mut sm">Видео пока нет</div>'}</div>`)})}
+function vReports(){go2('more');detail(async()=>{const d=await api('a_reports');const q=encodeURIComponent(tg.initData||'');main(`${backBtn}${d.missing.length?`<div class="card"><h3>Не сдали отчёт сегодня</h3><div class="sm">${d.missing.map(esc).join(', ')}</div></div>`:''}
+ <h3 class="mut" style="margin:4px 0 10px">На проверке: ${d.pending.length}</h3>${d.pending.map(r=>`<div class="card"><b>${esc(r.name||'')}</b> · ${r.kind==='calls'?'📞 звонки':'✉️ рассылки'}<div class="xs mut">${r.ts.slice(0,16)}</div><div class="grid" style="margin:10px 0 0"><div class="card kpi"><span>Всего</span><b>${r.total}</b></div><div class="card kpi"><span>Успешных</span><b>${r.positive}</b></div></div><div class="sm" style="margin-top:8px">Встреч: ${r.meetings}${r.note?'<br>'+esc(r.note):''}</div>${r.ai_note?`<div class="xs mut">🤖 ${esc(r.ai_note)}</div>`:''}${r.flag?`<div class="xs dn">⚠️ ${esc(r.flag)}</div>`:''}<img class="proof" loading="lazy" src="/media/report/${r.id}?i=${q}" onerror="this.remove()"><div class="btns"><button class="btn no" onclick="repDec(${r.id},0)">Отклонить</button><button class="btn ok" onclick="repDec(${r.id},1)">Принять</button></div></div>`).join('')||'<div class="center"><div class="big">✅</div><p class="mut">Все отчёты проверены</p></div>'}
+ <div class="card"><h3>Сводка · 7 дней</h3>${d.board.length?`<table><tr><th>Имя</th><th></th><th>Отч.</th><th>Заявл.</th><th>Принято</th></tr>${d.board.map(b=>`<tr><td>${esc(b.n)}</td><td>${b.k==='calls'?'📞':'✉️'}</td><td>${b.c}</td><td>${b.t}</td><td>${b.ok}</td></tr>`).join('')}</table>`:'<div class="mut sm">Нет данных</div>'}</div>`)})}
+async function repDec(id,ok){try{await api('a_report_decide',{id,ok});toast(ok?'Принято':'Отклонено');vReports()}catch(e){toast(e.message,1)}}
+
+/* ---------- СОТРУДНИК ---------- */
+T.home=async()=>{const d=await api('s_home');const m=d.m||{};const cu=Object.entries(d.earn);const r=S.me.user.role;
+ const tiles=r==='sales'?[kpi('Лидов',m.leads||0),kpi('Закрыто сделок',m.won||0),kpi('Звонки · 7 дн.',m.calls7||0),kpi('Рассылки · 7 дн.',m.msgs7||0)]:r==='traffic'?[kpi('Видео',m.videos||0),kpi('Просмотры',m.views||0),kpi('Отчёты · 7 дн.',m.reports7||0),kpi('Действий · 7 дн.',m.n7||0)]:[kpi('Заказов в работе',m.active||0),kpi('Заказов готово',m.done||0),kpi('Просрочено',m.overdue||0),kpi('Действий · 7 дн.',m.n7||0)];
+ main(`<div class="card hero"><h2>Привет, ${esc(S.me.user.name.split(' ')[0])} 👋</h2><p>${esc(S.me.roles[r]||'')} · ${esc(S.me.depts[S.me.user.dept]||'')}</p><div style="margin-top:10px">${lvb(m.level||'none')}</div></div>
+ <div class="card"><h3>Мой баланс</h3>${cu.length?cu.map(([c,v])=>`<div class="row"><b style="font-size:28px" data-c="${v.balance}" data-d="2">0</b><b>${c}</b><span class="mut xs sp" style="text-align:right">к выплате<br>всего заработано ${fmt(v.earned)}</span></div>`).join(''):'<div class="mut sm">Пока нет начислений. Они появятся после завершённых заказов и бонусов.</div>'}</div>
+ <div class="grid">${tiles.join('')}</div><div class="card"><h3>Моя активность · 14 дней</h3>${barChart(d.days,d.activity,'#3b82f6')}</div>
+ <div class="card"><h3>Подсказка</h3><div class="sm mut">Работа с задачами, звонками и видео идёт в Telegram-ботах. Здесь вы видите свои результаты и заработок. Чем регулярнее активность, тем выше оценка.</div></div>`)};
+T.tasks=async()=>{const d=await api('s_orders');main(`<div class="card hero"><h2>Мои задачи</h2><p>Принять и сдать работу можно в боте Orders</p></div>${d.orders.map(o=>{const late=o.deadline&&o.deadline<new Date().toISOString().slice(0,10)&&!['done','cancel'].includes(o.status);return `<div class="card"><div class="row"><b>#${o.id} ${esc(o.service||'')}</b><span class="sp"></span>${stb(o.status)}</div><div class="sm mut" style="margin:8px 0">${esc(o.descr||'')}</div><div class="xs ${late?'dn':'mut'}">${o.deadline?'Дедлайн: '+o.deadline+(late?' · просрочено':''):'Без срока'}</div>${o.payout?`<div class="xs up">Оплата: ${fmt(o.payout)} ${o.payout_cur||'USD'}</div>`:''}</div>`}).join('')||'<div class="center"><div class="big">🌤</div><p class="mut">Задач пока нет</p></div>'}`)};
+T.earn=async()=>{const d=await api('s_earnings');const cu=Object.entries(d.totals);
+ main(`${cu.map(([c,v])=>`<div class="card hero"><p>Баланс · ${c}</p><h2 style="font-size:32px"><span data-c="${v.balance}" data-d="2">0</span></h2><p>Заработано ${fmt(v.earned)} · Выплачено ${fmt(v.paid)}</p></div>`).join('')||'<div class="card hero"><h2>Заработок</h2><p>Пока нет начислений</p></div>'}
+ ${d.pending.length?`<div class="card"><h3>В работе · будущий заработок</h3>${d.pending.map(o=>`<div class="row sm" style="margin-bottom:6px"><span>#${o.id} ${esc(o.service||'')}</span><span class="sp"></span>${stb(o.status)}<b class="up">${fmt(o.payout)} ${o.cur}</b></div>`).join('')}</div>`:''}
+ <div class="card"><h3>Начислено за заказы</h3>${d.done.map(o=>`<div class="row sm" style="margin-bottom:6px"><span>#${o.id} ${esc(o.service||'')}</span><span class="sp mut xs" style="text-align:right">${(o.ts||'').slice(0,10)}</span><b class="up">＋${fmt(o.payout)} ${o.cur}</b></div>`).join('')||'<div class="mut sm">Пока нет</div>'}</div>
+ <div class="card"><h3>Бонусы и выплаты</h3>${d.payments.map(p=>`<div class="row sm" style="margin-bottom:6px"><span>${p.kind==='bonus'?'🎁 Бонус':'💸 Выплата'}</span><span class="sp mut xs" style="text-align:right">${esc(p.note||'')} ${p.ts.slice(0,10)}</span><b class="${p.kind==='bonus'?'up':''}">${fmt(p.amount)} ${p.currency}</b></div>`).join('')||'<div class="mut sm">Пока нет</div>'}</div>`)};
+T.prof=async()=>{const u=S.me.user;main(`<div class="card hero"><div class="row"><div class="av" style="background:#ffffff33">${esc(u.name[0])}</div><div><h2>${esc(u.name)}</h2><p>@${esc(u.username||'-')}</p></div></div></div>
+ <div class="card"><h3>Данные</h3><div class="sm"><b>Роль:</b> ${esc(S.me.roles[u.role]||u.role)}<br><b>Направление:</b> ${esc(S.me.depts[u.dept]||'-')}<br><b>Статус:</b> активен<br><b>В компании с:</b> ${(u.created||'').slice(0,10)}<br><b>Навыки:</b> ${esc(u.skills||'-')}<br><b>Опыт:</b> ${esc(u.experience||'-')}<br><b>Портфолио:</b> ${esc(u.portfolio||'-')}<br><b>Доступность:</b> ${esc(u.availability||'-')}</div></div>`)};
+boot();
+</script></body></html>
